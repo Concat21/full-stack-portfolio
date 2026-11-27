@@ -1,0 +1,48 @@
+
+name: Deploy Portfolio Websites to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Prepare websites
+        run: |
+          mkdir -p _site/01-little-lemon
+          mkdir -p _site/02-lucky-shrub
+          cp -R 01-little-lemon/. _site/01-little-lemon/
+          cp -R 02-lucky-shrub/. _site/02-lucky-shrub/
+
+      - name: Upload websites
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy websites
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -12,3 +12,22 @@ Open `index.html` in a browser, or use VS Code Live Server.
 
 ## Customise
 Edit menu items, prices, text and colours in `index.html` and `styles.css`.
+
+## Live Demo
+
+[View Little Lemon Website](https://concat21.github.io/full-stack-portfolio/)
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Git and GitHub
+- GitHub Pages
+
+## Features
+
+- Responsive restaurant website
+- Navigation menu
+- Restaurant information
+- Interactive elements
