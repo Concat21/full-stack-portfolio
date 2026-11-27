@@ -31,12 +31,21 @@ jobs:
         with:
           enablement: true
 
+      - name: Build React Counter
+        working-directory: 03-react-counter
+        run: |
+          npm install
+          npm run build
+
       - name: Prepare websites
         run: |
           mkdir -p _site/01-little-lemon
           mkdir -p _site/02-lucky-shrub
+          mkdir -p _site/03-react-counter
+
           cp -R 01-little-lemon/. _site/01-little-lemon/
           cp -R 02-lucky-shrub/. _site/02-lucky-shrub/
+          cp -R 03-react-counter/dist/. _site/03-react-counter/
 
       - name: Upload websites
         uses: actions/upload-pages-artifact@v3
