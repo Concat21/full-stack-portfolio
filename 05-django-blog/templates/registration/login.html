@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="form-panel"><h1>Welcome back</h1><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button class="button">Log in</button></form><p>To create an author account for this learning project, use Django admin or the createsuperuser command.</p></section>{% endblock %}
