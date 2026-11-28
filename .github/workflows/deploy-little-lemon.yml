@@ -37,15 +37,23 @@ jobs:
           npm install
           npm run build
 
+      - name: Build Little Lemon Gift Card
+        working-directory: 04-react-gift-card
+        run: |
+          npm install
+          npm run build
+
       - name: Prepare websites
         run: |
           mkdir -p _site/01-little-lemon
           mkdir -p _site/02-lucky-shrub
           mkdir -p _site/03-react-counter
+          mkdir -p _site/04-react-gift-card
 
           cp -R 01-little-lemon/. _site/01-little-lemon/
           cp -R 02-lucky-shrub/. _site/02-lucky-shrub/
           cp -R 03-react-counter/dist/. _site/03-react-counter/
+          cp -R 04-react-gift-card/dist/. _site/04-react-gift-card/
 
       - name: Upload websites
         uses: actions/upload-pages-artifact@v3
