@@ -1,36 +1,107 @@
 # The Daily Note — Django Blog
-A learning-focused Django CRUD blog with user authentication and author ownership checks.
 
-## Included
-- Post model with title, unique slug, excerpt, content, author, status and timestamps
-- Create, read, update and delete workflows
-- Only logged-in users can create posts; authors can edit/delete only their own posts
-- Published posts appear publicly; drafts appear only in the author's dashboard
-- Django built-in login/logout views and admin integration
-- Pagination for public posts
+A full-stack blog application built using Python and Django as part of my Full Stack Developer learning journey.
 
-## Run locally
-Python 3.10+ recommended.
+## Project Overview
+
+The Daily Journal allows authors to create, publish, view, edit and delete blog articles through a Django-powered application.
+
+## Features
+
+- Blog homepage displaying published articles
+- Individual article detail pages
+- Django Admin dashboard for managing posts
+- Create, Read, Update and Delete (CRUD) operations
+- User authentication for author actions
+- Article titles, excerpts and content
+- Article publication status (Draft or Published)
+- Pagination for blog articles
+- Responsive styling
+
+## Technologies Used
+
+- Python
+- Django
+- HTML5
+- CSS3
+- SQLite
+- Git and GitHub
+
+## Project Structure
+
+```text
+05-django-blog/
+├── blog/
+├── config/
+├── static/
+├── templates/
+├── manage.py
+└── requirements.txt
+```
+
+## How to Run Locally
+
+1. Clone the repository:
 
 ```bash
-python -m venv .venv
-# macOS/Linux:
-source .venv/bin/activate
-# Windows:
-# .venv\\Scripts\\activate
+git clone https://github.com/Concat21/full-stack-portfolio.git
+```
 
+2. Open the Django project:
+
+```bash
+cd full-stack-portfolio/05-django-blog
+```
+
+3. Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+4. Install dependencies:
+
+```bash
 pip install -r requirements.txt
-python manage.py makemigrations blog
+```
+
+5. Apply database migrations:
+
+```bash
 python manage.py migrate
+```
+
+6. Create an administrator account:
+
+```bash
 python manage.py createsuperuser
+```
+
+7. Start the development server:
+
+```bash
 python manage.py runserver
 ```
-Open http://127.0.0.1:8000. Log in at `/accounts/login/`; admin is at `/admin/`.
 
-## Important security notes
-This is a local learning starter, not production-hardened. Before deployment:
-- Set `DEBUG = False`, use a strong environment-based `SECRET_KEY`, and configure `ALLOWED_HOSTS`.
-- Configure HTTPS, secure cookies, database backups and production static-file serving.
-- Use PostgreSQL or another managed production database rather than committing SQLite data.
-- Add registration, email verification, rich-text sanitisation and tests if needed.
-- Never commit real credentials or a database containing personal data.
+8. Open the application:
+
+http://127.0.0.1:8000/
+
+## Learning Outcomes
+
+Through this project, I practised:
+
+- Django project structure and MVT architecture
+- Models, views, templates and URL routing
+- Database migrations
+- Django Admin
+- User authentication
+- CRUD functionality
+- Git and GitHub version control
+
+## Author
+
+Full Stack Developer Learner
+
+GitHub: https://github.com/Concat21
