@@ -1,1 +1,123 @@
-{% extends "base.html" %}{% block title %}The Daily Note{% endblock %}{% block content %}<section class="intro"><p class="eyebrow">Ideas, stories & learning</p><h1>Notes from curious minds.</h1><p>Thoughtful articles on technology, creativity and everyday discoveries.</p></section><h2>Latest stories</h2>{% for post in page_obj %}<article class="post-card"><p class="meta">{{ post.created_at|date:"M d, Y" }} · By {{ post.author.username }}</p><h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2><p>{{ post.excerpt|default:post.content|truncatewords:35 }}</p><a class="read" href="{{ post.get_absolute_url }}">Read article →</a></article>{% empty %}<p>No published posts yet. Log in and write the first one.</p>{% endfor %}<div class="pagination">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Newer</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Older →</a>{% endif %}</div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}Home | The Daily Journal{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+
+        <p class="eyebrow">WELCOME TO THE DAILY JOURNAL</p>
+
+        <h1>
+            Stories Worth Sharing.<br>
+            Ideas Worth Exploring.
+        </h1>
+
+        <p>
+            Discover inspiring stories, useful knowledge and fresh perspectives.
+            A place where ideas come to life.
+        </p>
+
+    </div>
+</section>
+
+<!-- LATEST ARTICLES -->
+<section class="blog-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Latest Articles</h2>
+            <p>Explore our latest thoughts, stories and experiences.</p>
+        </div>
+
+        <div class="post-grid">
+
+            {% for post in page_obj %}
+
+                <article class="post-card">
+
+                    <!-- ARTICLE IMAGE -->
+                    {% if post.image_url %}
+                        <img
+                            class="post-image"
+                            src="{{ post.image_url }}"
+                            alt="{{ post.title }}"
+                        >
+                    {% else %}
+                        <img
+                            class="post-image"
+                            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+                            alt="Web development workspace"
+                        >
+                    {% endif %}
+
+                    <!-- ARTICLE CONTENT -->
+                    <div class="post-content">
+
+                        <span class="post-date">
+                            {{ post.created_at|date:"F d, Y" }}
+                        </span>
+
+                        <h3>{{ post.title }}</h3>
+
+                        <p>
+                            {% if post.excerpt %}
+                                {{ post.excerpt|truncatewords:25 }}
+                            {% else %}
+                                {{ post.content|truncatewords:25 }}
+                            {% endif %}
+                        </p>
+
+                        <a
+                            href="{{ post.get_absolute_url }}"
+                            class="read-more"
+                        >
+                            Read More →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p>No articles have been published yet. Check back soon!</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- PAGINATION -->
+        {% if page_obj.has_other_pages %}
+
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">
+                        ← Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">
+                        Next →
+                    </a>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
