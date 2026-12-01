@@ -1,0 +1,53 @@
+[
+{
+  "model": "blog.post",
+  "pk": 1,
+  "fields": {
+    "title": "My Journey into Full Stack Development",
+    "slug": "my-journey-into-full-stack-development",
+    "author": [
+      "abhiadmin"
+    ],
+    "excerpt": "",
+    "content": "My journey into full stack development began with learning HTML, CSS and JavaScript. I am now exploring React and Django to build dynamic web applications. This blog is where I share my learning experiences and projects.",
+    "image_url": "",
+    "status": "published",
+    "created_at": "2026-11-28T11:23:43Z",
+    "updated_at": "2026-11-28T11:25:09.768Z"
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 2,
+  "fields": {
+    "title": "My First Steps into React Development",
+    "slug": "my-first-steps-into-react-development",
+    "author": [
+      "abhiadmin"
+    ],
+    "excerpt": "",
+    "content": "My journey into React development and learning how to build interactive user interfaces.",
+    "image_url": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=80",
+    "status": "published",
+    "created_at": "2026-11-28T12:50:01Z",
+    "updated_at": "2026-11-28T12:51:30.345Z"
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 3,
+  "fields": {
+    "title": "Learning Django: Building My First Blog Website",
+    "slug": "learning-django-building-my-first-blog-website",
+    "author": [
+      "abhiadmin"
+    ],
+    "excerpt": "",
+    "content": "Discovering Django, Python, templates, models, views and CRUD operations while building my first blog application.",
+    "image_url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+    "status": "published",
+    "created_at": "2026-11-28T12:51:39Z",
+    "updated_at": "2026-11-28T12:52:32.919Z"
+  }
+}
+]
