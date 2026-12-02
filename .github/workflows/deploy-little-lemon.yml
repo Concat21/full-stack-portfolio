@@ -49,11 +49,14 @@ jobs:
           mkdir -p _site/02-lucky-shrub
           mkdir -p _site/03-react-counter
           mkdir -p _site/04-react-gift-card
+          mkdir -p _site/06-personal-portfolio
 
+          cp index.html _site/index.html
           cp -R 01-little-lemon/. _site/01-little-lemon/
           cp -R 02-lucky-shrub/. _site/02-lucky-shrub/
           cp -R 03-react-counter/dist/. _site/03-react-counter/
           cp -R 04-react-gift-card/dist/. _site/04-react-gift-card/
+          cp -R 06-personal-portfolio/. _site/06-personal-portfolio/
 
       - name: Upload websites
         uses: actions/upload-pages-artifact@v3
